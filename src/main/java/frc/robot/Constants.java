@@ -115,7 +115,7 @@ public final class Constants {
 
     // Main shooter PID constants (Slot 0)
     public static final double kMainShooterKS = 0.20;
-    public static final double kMainShooterKV = 0.12237;
+    public static final double kMainShooterKV = 0.11437;
     public static final double kMainShooterKA = 0.000;
     public static final double kMainShooterKP = 0.06705;
     public static final double kMainShooterKI = 0.0;
@@ -158,23 +158,25 @@ public final class Constants {
     public static final List<ShootingDataPoint> shootingDataPoints = new ArrayList<>();
 
     static {
-      shootingDataPoints.add(new ShootingDataPoint(0.7, 2000.0, 250.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(1.25, 2400.0, 250.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(1.69, 2700.0, 300.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(2.0, 2800.0, 450.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(2.3, 2900.0, 600.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(2.51, 3000.0, 550.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(2.8, 3200.0, 600.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(3.1, 3200.0, 600.0, 1.0));
-      // Extrapolated: bottom = 540*d + 1693, top = 600 + 337*(d - 3.1). Untested past 3.1 m.
-      shootingDataPoints.add(new ShootingDataPoint(3.4, 3528.0, 725.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(3.7, 3690.0, 815.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(4.0, 3852.0, 905.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(4.3, 4014.0, 1000.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(4.6, 4175.0, 1095.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(4.9, 4337.0, 1195.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(5.2, 4499.0, 1295.0, 1.0));
-      shootingDataPoints.add(new ShootingDataPoint(5.4, 4607.0, 1360.0, 1.0));
+      shootingDataPoints.add(new ShootingDataPoint(0.7, 2650.0, 400.0, 1.0)); //demo (shoots 5 ish feet)
+      // shootingDataPoints.add(new ShootingDataPoint(0.7, 2450.0, 150.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(1.25, 2800.0, 250.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(1.69, 3000.0, 300.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(2.0, 3200.0, 300.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(2.3, 3300.0, 300.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(2.52, 3475.0, 300.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(2.8, 3700.0, 450.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(3.0, 3800.0, 350.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(3.1, 3800.0, 550.0, 1.0));
+      // // Extrapolated: bottom = 540*d + 1693, top = 600 + 337*(d - 3.1). Untested past 3.1 m.
+      // shootingDataPoints.add(new ShootingDataPoint(3.4, 3903.0, 550.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(3.7, 4061.8, 575.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(4.0, 4220.4, 585.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(4.3, 4375.0, 600.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(4.6, 4537.6, 650.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(4.9, 4696.1, 675.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(5.2, 4854.7, 700.0, 1.0));
+      // shootingDataPoints.add(new ShootingDataPoint(5.4, 4960.4, 725.0, 1.0));
 
       for (ShootingDataPoint point : shootingDataPoints) {
         BOTTOM_SHOOTER_SPEED_MAP.put(point.distance(), point.bottomRpm());
@@ -223,7 +225,7 @@ public final class Constants {
 
     public static final int RACK_SUPPLY_LIMIT = 40;
     public static final int RACK_STATOR_LIMIT = 50;
-    public static final int ROLLER_SUPPLY_LIMIT = 55;
+    public static final int ROLLER_SUPPLY_LIMIT = 45;
     public static final int ROLLER_STATOR_LIMIT = 100;
 
     // Gear ratios
@@ -265,7 +267,7 @@ public final class Constants {
     public static final double kRackMotionMagicAcceleration = 40.0;
 
     // Roller voltage for intaking
-    public static final double kIntakeVoltage = -12.0;
+    public static final double kIntakeVoltage = 12.0;
     public static final double nonheldVoltage = 0.0;
     public static final double kEjectVoltage = 6.0;
 

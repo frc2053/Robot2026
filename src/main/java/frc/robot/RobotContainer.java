@@ -100,6 +100,10 @@ public class RobotContainer {
   // Dashboard number for auto wait delay (read at schedule time via defer)
   private final DoubleSubscriber m_autoWaitSub;
 
+  // Dashboard toggle for demonstration distance
+//   private final BooleanSubscriber m_DemoToggle;
+  
+
   public RobotContainer() {
     // Initialize mirror toggle on dashboard (before setupPathPlannerCommands which references it)
     SmartDashboard.putBoolean("Left Side", false);
@@ -108,6 +112,16 @@ public class RobotContainer {
             .getTable("SmartDashboard")
             .getBooleanTopic("Left Side")
             .subscribe(false);
+    
+    // SmartDashboard.putBoolean(fd"Demo Shoot", true);
+    // m_DemoToggle =  
+    //     NetworkTableInstance.getDefault()
+    //     .getTable("SmartDashboard")
+    //     .getBooleanTopic("Demo Shoot")
+    //     .subscribe(true);
+
+
+    
 
     m_drivetrain.setShouldMirrorPath(m_mirrorSub::get);
     setupPathPlannerCommands();
@@ -199,7 +213,7 @@ public class RobotContainer {
                             -m_joystick.getLeftX()
                                 * SwerveConstants.translationMaxSpeed.in(MetersPerSecond),
                         SwerveConstants.translationMaxSpeed.times(0.1).in(MetersPerSecond))));
-
+        
     // SOTF mode: spin up with velocity compensation, aim at SOTF-calculated point
     m_joystick
         .rightBumper()
@@ -314,6 +328,9 @@ public class RobotContainer {
         m_intake.intakingTrigger(),
         FuelVisualizer::addFuel);
   }
+//   public Boolean demoEnabled() {
+//     return m_DemoToggle.get();
+//   }
 
   public Command alignToHub() {
     return m_drivetrain

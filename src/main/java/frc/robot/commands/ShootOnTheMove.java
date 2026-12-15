@@ -12,16 +12,19 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.networktables.BooleanPublisher;
+import edu.wpi.first.networktables.BooleanSubscriber;
 import edu.wpi.first.networktables.DoublePublisher;
 import edu.wpi.first.networktables.IntegerPublisher;
 import edu.wpi.first.networktables.NetworkTable;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StructPublisher;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
 import frc.robot.Constants.FuelConstants;
 import frc.robot.Constants.ShooterConstants;
 import frc.robot.Constants.SwerveConstants;
+import frc.robot.RobotContainer;
 import frc.robot.subsystems.Shooter;
 import frc.robot.subsystems.Swerve;
 import frc.robot.util.ShootingOnTheFly;
@@ -51,6 +54,8 @@ public class ShootOnTheMove extends Command {
   private static final BooleanPublisher m_sotfConvergedPub;
   private static final DoublePublisher m_sotfRobotSpeedPub;
   private static final DoublePublisher m_sotfAimingAngleDegPub;
+
+  private final BooleanSubscriber m_DemoToggle;
 
   /** Current SOTF aiming angle (field-relative), or empty if SOTF is not active. */
   private static Optional<Rotation2d> m_currentAimingAngle = Optional.empty();
@@ -105,6 +110,12 @@ public class ShootOnTheMove extends Command {
     m_swerveRequest.Deadband = deadband;
 
     addRequirements(swerve, shooter);
+
+    SmartDashboard.putBoolean("Demo Shoot", true);
+    m_DemoToggle = NetworkTableInstance.getDefault()
+            .getTable("SmartDashboard")
+            .getBooleanTopic("Demo Shoot")
+            .subscribe(true);
   }
 
   // Called when the command is initially scheduled.
@@ -141,7 +152,7 @@ public class ShootOnTheMove extends Command {
     m_sotfTimeOfFlightPub.set(result.timeOfFlight());
     m_sotfIterationsPub.set(result.iterations());
     m_sotfConvergedPub.set(result.converged());
-    double robotSpeed =
+    double robotSpeed = 
         Math.hypot(driveState.Speeds.vxMetersPerSecond, driveState.Speeds.vyMetersPerSecond);
     m_sotfRobotSpeedPub.set(robotSpeed);
     m_sotfAimingAngleDegPub.set(result.aimingAngle().getDegrees());
@@ -171,15 +182,16 @@ public class ShootOnTheMove extends Command {
     if (!Constants.ifOnBlue()) {
       targetAngle = targetAngle.rotateBy(Rotation2d.k180deg);
     }
-
-    m_swerve.setControl(
-        m_swerveRequest
-            .withVelocityX(forwardSpeed)
-            .withVelocityY(strafeSpeed)
-            .withTargetDirection(targetAngle));
-  }
-
-  // Called once the command ends or is interrupted.
+    if (!m_DemoToggle.get()) {
+        m_swerve.setControl(
+            m_swerveRequest
+                .withVelocityX(forwardSpeed)
+                .withVelocityY(strafeSpeed)
+                .withTargetDirection(targetAngle));
+      }}
+  
+    
+      // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
     m_swerve.setControl(m_swerveRequest.withVelocityX(0).withVelocityY(0));
